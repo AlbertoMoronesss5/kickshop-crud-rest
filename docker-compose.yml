@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+mongo:
+image: mongo:6
+container_name: mongo_db
+restart: unless-stopped
+volumes:
+- mongo_data:/data/db
+environment:
+MONGO_INITDB_DATABASE: kickshop
+ports:
+- '27017:27017'
+
+
+app:
+build: './app'
+depends_on:
+- mongo
+environment:
+- DB_URI=mongodb://mongo:27017/kickshop
+- APP_PORT=3000
+ports:
+- '3000:3000'
+restart: unless-stopped
+
+
+volumes:
+mongo_data:
